@@ -2,23 +2,23 @@
 
 Arcade Atlas is a dark, responsive game-discovery site. The current release replaces the old Discord telemetry template with a working discovery experience, a server-side RAWG data proxy, and an initial Supabase schema for future community features.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-1. In Cloudflare, open **Workers & Pages → Create application → Pages → Connect to Git**.
-2. Select `drascoer711/website` and authorize Cloudflare to access the repository.
-3. Use the `main` branch, leave the build command empty, and set the build output directory to `.`. `wrangler.toml` contains the Pages project defaults.
-4. In the Pages project, open **Settings → Variables and Secrets**. Add `RAWG_API_KEY` as an encrypted secret for Production (and Preview if desired).
-5. Deploy or redeploy. Cloudflare will publish the site and its `/api/games` Functions together.
+The deployment error shown when this project is created as a Worker means Wrangler needs a Worker entry point and an explicit static asset directory. Both are now configured in `wrangler.toml`; the build script creates the small `dist/` folder that Workers serves.
 
-The API key is read only by Cloudflare Functions and never embedded in the page. Get one at [rawg.io/apidocs](https://rawg.io/apidocs). Until the secret is configured, discovery shows a setup message rather than fabricated game data.
+1. In Cloudflare, open **Workers & Pages → Create application → Workers → Connect to Git**.
+2. Select `drascoer711/website` and the `main` branch.
+3. Configure the build command as `npm run build` and the deploy command as `npx wrangler deploy`. The output is configured as `./dist` in `wrangler.toml`.
+4. In the Worker, open **Settings → Variables and Secrets** and add `RAWG_API_KEY` as an encrypted secret. Set it for the Production environment (and Preview if desired).
+5. Redeploy. The Worker serves the site and handles `/api/games` using the key only on the server.
 
-For local Python development, run `RAWG_API_KEY=your_rawg_api_key python main.py`. Cloudflare Pages deployment itself uses the Pages Functions under `functions/`. The provider proxy validates requests and uses Cloudflare's edge cache for game metadata.
+The API key is read only by the Worker and never embedded in the page. Get one at [rawg.io/apidocs](https://rawg.io/apidocs). Until the secret is configured, discovery shows a setup message rather than fabricated game data. For local Python development, run `RAWG_API_KEY=your_rawg_api_key python main.py`; for local Worker testing, use `npx wrangler dev`. The provider proxy validates requests and uses Cloudflare's edge cache for game metadata.
 
 The app only displays game metadata and artwork returned by RAWG. Audience scores in the interface are identified as RAWG scores and are **not** Arcade Atlas community ratings. Review verified API terms, attribution requirements, and quota limits before production use.
 
 ## Deploy on Vercel (optional)
 
-The repository retains `vercel.json` and `main.py` for Vercel deployments. Configure `RAWG_API_KEY` as a server-side environment variable there. The primary deployment instructions above target Cloudflare Pages.
+The repository retains `vercel.json` and `main.py` for Vercel deployments. Configure `RAWG_API_KEY` as a server-side environment variable there. The primary deployment instructions above target Cloudflare Workers.
 
 ## Supabase foundation
 
