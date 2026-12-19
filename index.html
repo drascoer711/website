@@ -226,6 +226,9 @@
       .section { padding-bottom: 36px; }
       .section-head { align-items: start; flex-direction: column; }
       .game-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px 10px; }
+      .game-search { flex-wrap: wrap; }
+      .game-search input { flex-basis: 100%; }
+      .game-search select { flex: 1; }
       .platform-strip { grid-template-columns: repeat(2,1fr); }
       .editorial { grid-template-columns: 1fr; margin-bottom: 32px; }
       .editorial-card { min-height: 185px; }
@@ -257,6 +260,21 @@
     .hero-panel { background: #111; border-color: #262626; }
     .hero-copy p, .section-head p, .editorial-card p { color: #a0a0a0; }
     .eyebrow, .quiet-link { color: #fff; }
+    .game-search { display: flex; gap: 10px; margin: 22px 0 16px; }
+    .game-search input, .game-search select {
+      min-height: 44px; padding: 0 13px; border: 1px solid #303030; border-radius: 8px;
+      color: #f5f5f5; background: #111;
+    }
+    .game-search input { flex: 1; min-width: 0; }
+    .game-search input::placeholder { color: #888; }
+    .game-results[aria-busy="true"] { opacity: .65; }
+    .game-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 16px; }
+    .game-card { display: block; color: inherit; }
+    .cover { border-color: #292929; background: #111; }
+    .game-title { color: #f5f5f5; }
+    .game-rating { display: flex; align-items: center; gap: 5px; margin-top: 5px; color: #e8e8e8; font-size: 11px; font-weight: 700; }
+    .game-rating small { color: #888; font-size: 9px; font-weight: 500; }
+    .game-card:hover .cover img { transform: none; }
     .button { background: #fff; color: #000; border-radius: 8px; }
     .button:hover { background: #dcdcdc; }
     .button.secondary { background: #111; color: #f5f5f5; border-color: #3a3a3a; }
@@ -289,6 +307,14 @@
     .toast { border-color: #3a3a3a; color: #fff; background: #111; }
     .navlinks.open { background: #000; }
     .game-card:hover .cover img, .platform-card:hover { transform: none; }
+    @media (max-width: 1050px) { .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 720px) {
+      .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .game-search { flex-wrap: wrap; }
+      .game-search input { flex-basis: 100%; }
+      .game-search select { flex: 1; }
+    }
+    @media (max-width: 390px) { .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
@@ -324,7 +350,7 @@
 
       <aside class="notice" role="note">
         <span class="notice-icon" aria-hidden="true">i</span>
-        <span><strong>Preview mode.</strong> The design is live; game data and community features are not connected yet. We don’t show made-up games or ratings.</span>
+        <span><strong>Real game data, honest reviews.</strong> Search and artwork come from RAWG when configured. Sign-in and community ratings still need to be connected; we never invent scores.</span>
       </aside>
 
       <section class="section" id="discover" aria-labelledby="discover-title">
@@ -335,9 +361,23 @@
             <p id="section-description">A clear, focused guide to games you’ll love.</p>
           </div>
         </div>
-        <div class="status">
-          <strong>Game catalog coming soon</strong>
-          <p>We’re getting the catalog ready. Until then, this preview shows the look and feel without placeholder content.</p>
+        <form class="game-search" id="game-search" role="search">
+          <label class="sr-only" for="game-query">Search games</label>
+          <input id="game-query" type="search" maxlength="100" placeholder="Search games by name..." autocomplete="off">
+          <label class="sr-only" for="game-category">Sort games</label>
+          <select id="game-category" aria-label="Sort games">
+            <option value="popular">Popular</option>
+            <option value="top">Top rated</option>
+            <option value="recent">Recently released</option>
+            <option value="upcoming">Coming soon</option>
+          </select>
+          <button class="button" type="submit">Search</button>
+        </form>
+        <div class="game-results" id="game-results" aria-live="polite" aria-busy="false">
+          <div class="status">
+            <strong>Search the game library</strong>
+            <p>Real game titles, artwork, and provider ratings load from RAWG. Community ratings aren’t available until accounts are connected.</p>
+          </div>
         </div>
       </section>
 
@@ -363,7 +403,7 @@
         <section class="editorial-card" id="about">
           <div class="eyebrow">Made to be useful</div>
           <h3>Less noise. Better discoveries.</h3>
-          <p>Find games by platform, genre, or player reviews. Keep a personal list and pick up right where you left off.</p>
+          <p>Search a real game catalog and narrow it down by the platforms you play. Keep your next discoveries in one place.</p>
           <a class="quiet-link" href="#platforms">Browse supported platforms →</a>
         </section>
         <section class="editorial-card" id="community">
@@ -398,6 +438,76 @@
         menuButton.setAttribute("aria-expanded", "false");
         menuButton.setAttribute("aria-label", "Open navigation");
       }));
+
+      const results = document.getElementById("game-results");
+      const gameSearch = document.getElementById("game-search");
+      const gameQuery = document.getElementById("game-query");
+      const gameCategory = document.getElementById("game-category");
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[character]));
+      }
+
+      function showStatus(title, message, isError = false) {
+        results.innerHTML = `<div class="status${isError ? " error" : ""}"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(message)}</p></div>`;
+      }
+
+      function renderGames(games) {
+        if (!games.length) {
+          showStatus("No games found", "Try another search.");
+          return;
+        }
+
+        results.innerHTML = `<div class="game-grid">${games.map(game => {
+          const releaseYear = game.released ? new Date(`${game.released}T00:00:00`).getFullYear() : null;
+          const image = typeof game.background_image === "string" && game.background_image.startsWith("https://")
+            ? `<img loading="lazy" src="${escapeHtml(game.background_image)}" alt="${escapeHtml(game.name)} artwork" referrerpolicy="no-referrer">`
+            : '<span class="cover-fallback" aria-hidden="true">GM</span>';
+          const rawgScore = Number.isFinite(game.rating) && game.rating > 0 && game.rating <= 5
+            ? `<div class="game-rating">★ ${(game.rating * 2).toFixed(1)} <small>RAWG · ${Number(game.ratings_count).toLocaleString()} ratings</small></div>`
+            : '<div class="game-meta">No provider rating</div>';
+          const details = [releaseYear, ...(game.genres || []).slice(0, 2), ...(game.platforms || []).slice(0, 1)]
+            .filter(Boolean).join(" · ");
+          return `<article class="game-card">
+            <div class="cover">${image}</div>
+            <h3 class="game-title" title="${escapeHtml(game.name)}">${escapeHtml(game.name)}</h3>
+            <div class="game-meta">${escapeHtml(details || "Release date not listed")}</div>
+            ${rawgScore}
+          </article>`;
+        }).join("")}</div>`;
+      }
+
+      async function loadGames() {
+        results.setAttribute("aria-busy", "true");
+        showStatus("Loading games…", "Fetching game information and artwork.");
+        const query = new URLSearchParams({
+          search: gameQuery.value.trim(),
+          category: gameCategory.value,
+        });
+        try {
+          const response = await fetch(`/api/games?${query}`, { headers: { Accept: "application/json" } });
+          const data = await response.json();
+          if (!response.ok) {
+            const title = data.code === "provider_not_configured" ? "Add the RAWG API key in Vercel" : "Could not load games";
+            showStatus(title, data.error || "The game catalog is unavailable.", true);
+            return;
+          }
+          renderGames(Array.isArray(data.results) ? data.results : []);
+        } catch {
+          showStatus("Could not reach the game catalog", "Check the deployment and try again.", true);
+        } finally {
+          results.setAttribute("aria-busy", "false");
+        }
+      }
+
+      gameSearch.addEventListener("submit", event => {
+        event.preventDefault();
+        loadGames();
+      });
+      gameCategory.addEventListener("change", loadGames);
+      loadGames();
     })();
   </script>
 </body>
