@@ -4,8 +4,12 @@ import test from "node:test";
 
 test("static source and build output include the Gamemeter app", async () => {
   const html = await readFile("dist/index.html", "utf8");
+  const vercel = JSON.parse(await readFile("vercel.json", "utf8"));
   assert.match(html, /<title>Gamemeter/);
   assert.match(html, /static site shell/);
   assert.doesNotMatch(html, /RAWG_API_KEY/);
   assert.doesNotMatch(html, /api\/games/);
+  assert.equal(vercel.buildCommand, "npm run build");
+  assert.equal(vercel.outputDirectory, "dist");
+  assert.equal(vercel.framework, null);
 });

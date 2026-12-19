@@ -1,4 +1,2 @@
 dist/
-.wrangler/
-.dev.vars
 __pycache__/
