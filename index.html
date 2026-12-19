@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10110f">
-  <meta name="description" content="Find your next favorite game. Browse real game releases, platforms and ratings from the RAWG database.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c6f36b'/%3E%3Ctext x='16' y='23' font-size='22' font-weight='800' text-anchor='middle' fill='%2314180d'%3EA%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="Gamemeter is a clean, simple home for discovering games and keeping track of the ones you love.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23345fa8'/%3E%3Ctext x='16' y='23' font-size='22' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EG%3C/text%3E%3C/svg%3E">
   <title>Gamemeter — Find your next favorite</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #10110f;
-      --surface: #181a17;
-      --surface-raised: #20231f;
-      --line: #2b2e29;
-      --text: #f0f0e9;
-      --muted: #9a9e94;
-      --lime: #c6f36b;
-      --lime-dark: #19210c;
-      --amber: #ffba68;
-      --danger: #ff8379;
-      --radius: 16px;
-      --content: 1240px;
+      color-scheme: light;
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-raised: #f0f2f5;
+      --line: #e2e5e9;
+      --text: #242a33;
+      --muted: #68717e;
+      --lime: #345fa8;
+      --lime-dark: #eaf0fa;
+      --amber: #456da8;
+      --danger: #b94a48;
+      --radius: 14px;
+      --content: 1120px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 92px; }
@@ -69,19 +69,11 @@
     .menu-button { display: none; }
     .hero { padding: 66px 0 42px; }
     .hero-panel {
-      min-height: 390px; position: relative; overflow: hidden; display: flex; align-items: center;
-      padding: clamp(32px, 6vw, 78px); border: 1px solid #34382f; border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 82% 48%, rgba(198,243,107,.13), transparent 30%),
-        radial-gradient(ellipse at 73% 80%, rgba(167,190,110,.12), transparent 34%),
-        linear-gradient(110deg, #1d211a 0%, #171a15 47%, #141712 100%);
+      min-height: 340px; position: relative; overflow: hidden; display: flex; align-items: center;
+      padding: clamp(32px, 6vw, 68px); border: 1px solid var(--line); border-radius: 18px;
+      background: #e9eef6;
     }
-    .hero-panel::before, .hero-panel::after {
-      content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(198,243,107,.13);
-      border-radius: 50%; width: 420px; height: 420px; right: 7%; top: -13%;
-      box-shadow: 0 0 0 42px rgba(198,243,107,.025), 0 0 0 86px rgba(198,243,107,.02);
-    }
-    .hero-panel::after { width: 250px; height: 250px; right: 13%; top: 9%; border-color: rgba(198,243,107,.18); }
+    .hero-panel::before, .hero-panel::after { display: none; }
     .hero-copy { position: relative; z-index: 1; width: min(590px, 70%); }
     .eyebrow { color: var(--lime); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
     h1 { margin: 15px 0 16px; max-width: 580px; font-size: clamp(37px, 5.2vw, 65px); line-height: 1.03; letter-spacing: -.055em; }
@@ -125,8 +117,7 @@
     .game-card { min-width: 0; cursor: pointer; }
     .cover {
       position: relative; overflow: hidden; aspect-ratio: .74; display: grid; place-items: center;
-      border: 1px solid #292c27; border-radius: 12px; background:
-        linear-gradient(145deg, #242820, #171a16 60%, #29291f);
+      border: 1px solid #292c27; border-radius: 12px; background: #e9edf3;
     }
     .cover img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s ease, opacity .2s ease; }
     .game-card:hover .cover img { transform: scale(1.045); }
@@ -169,7 +160,7 @@
       display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin: 18px 0 48px;
     }
     .editorial-card { position: relative; min-height: 220px; overflow: hidden; padding: 25px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-    .editorial-card:first-child { background: radial-gradient(ellipse at 89% 30%, rgba(198,243,107,.12), transparent 40%), #1a1d18; }
+    .editorial-card:first-child { background: #fff; }
     .editorial-card h3 { max-width: 390px; margin: 11px 0 8px; font-size: 23px; letter-spacing: -.045em; }
     .editorial-card p { max-width: 410px; margin: 0 0 17px; color: var(--muted); font-size: 12px; }
     .editorial-card .eyebrow { font-size: 9px; }
@@ -191,7 +182,7 @@
       position: absolute; top: 13px; right: 13px; z-index: 3; width: 36px; height: 36px;
       border: 1px solid #45483f; border-radius: 10px; color: white; background: #131511d9; cursor: pointer;
     }
-    .detail-hero { position: relative; min-height: 260px; display: flex; align-items: end; padding: 25px; overflow: hidden; background: linear-gradient(0deg,#171916 0%,rgba(23,25,22,.55) 60%,rgba(23,25,22,.2)), #252920; }
+    .detail-hero { position: relative; min-height: 260px; display: flex; align-items: end; padding: 25px; overflow: hidden; background: #e9eef6; }
     .detail-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
     .detail-heading { position: relative; z-index: 1; }
     .detail-heading h2 { margin: 8px 0 0; font-size: clamp(26px,5vw,38px); line-height: 1.08; letter-spacing: -.045em; }
@@ -253,6 +244,51 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    body { background: var(--bg); color: var(--text); }
+    .topbar { background: #fff; border-color: var(--line); backdrop-filter: none; }
+    .brand-mark { background: #345fa8; color: #fff; transform: none; }
+    .navlinks { color: #5d6673; }
+    .navlinks a:hover, .footer a:hover { color: #345fa8; }
+    .nav-search, .filter-select, .tabs { background: #fff; border-color: var(--line); }
+    .nav-search input { color: var(--text); }
+    .nav-search input::placeholder { color: #7a8491; }
+    .icon-button, .menu-button { border-color: var(--line); color: var(--text); }
+    .icon-button:hover, .menu-button:hover { border-color: #9aafd0; color: #345fa8; }
+    .hero-panel { background: #e9eef6; border-color: #dce3ed; }
+    .hero-copy p, .section-head p, .editorial-card p { color: #5d6673; }
+    .eyebrow, .quiet-link { color: #345fa8; }
+    .button { background: #345fa8; color: #fff; border-radius: 8px; }
+    .button:hover { background: #294d8b; }
+    .button.secondary { background: #fff; color: #344052; border-color: #d5dbe3; }
+    .button.secondary:hover { border-color: #9aafd0; color: #294d8b; background: #f6f8fb; }
+    .notice { background: #fff; border-color: var(--line); color: #596372; }
+    .notice strong { color: #29313b; }
+    .notice .notice-icon { color: #456da8; }
+    .tab[aria-selected="true"] { color: #fff; background: #345fa8; }
+    .filter-select { color: #394454; }
+    .cover { border-color: #e2e5e9; background: #e9edf3; }
+    .cover-fallback { color: #657185; }
+    .cover-score { color: #345fa8; background: #fff; }
+    .save-game { color: #344052; background: #fff; border-color: #d5dbe3; }
+    .save-game:hover, .save-game.is-saved { color: #345fa8; border-color: #9aafd0; }
+    .game-meta, .results-label, .page-count { color: #68717e; }
+    .status { background: #fff; border: 1px solid var(--line); color: #68717e; }
+    .status strong { color: #29313b; }
+    .platform-card { background: #fff; border-color: var(--line); }
+    .platform-card:hover { border-color: #9aafd0; }
+    .platform-icon { background: #eaf0fa; color: #345fa8; }
+    .platform-card span:last-child { color: #68717e; }
+    .editorial-card, .editorial-card:first-child { background: #fff; border-color: var(--line); }
+    .saved-pill, .fact { border-color: #d9e2f0; border-radius: 7px; color: #345fa8; background: #f3f6fb; }
+    .footer { border-color: var(--line); }
+    .footer-inner { color: #68717e; }
+    .modal { border-color: var(--line); background: #fff; box-shadow: 0 16px 48px #23334a24; }
+    .modal-close { border-color: #d5dbe3; color: #344052; background: #fff; }
+    .detail-hero { background: #e9eef6; }
+    .detail-content p, .source-note { color: #5d6673 !important; }
+    .toast { border-color: #d5dbe3; color: #29313b; background: #fff; }
+    .navlinks.open { background: #fff; }
+    .game-card:hover .cover img, .platform-card:hover { transform: none; }
   </style>
 </head>
 <body>
@@ -262,16 +298,9 @@
       <nav class="navlinks" id="navlinks" aria-label="Main navigation">
         <a href="#discover">Discover</a>
         <a href="#platforms">Platforms</a>
-        <a href="#saved">My picks</a>
-        <a href="#community">Community</a>
+        <a href="#about">About</a>
       </nav>
       <div class="navright">
-        <form class="nav-search" id="search-form" role="search">
-          <span aria-hidden="true">⌕</span>
-          <label class="sr-only" for="search">Search games</label>
-          <input id="search" type="search" placeholder="Search games..." autocomplete="off">
-          <kbd aria-hidden="true" style="font-size:9px;color:#73776d">/</kbd>
-        </form>
         <button class="menu-button" id="menu-button" aria-label="Open navigation" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -282,88 +311,65 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-panel">
           <div class="hero-copy">
-            <div class="eyebrow">A field guide for players</div>
-            <h1 id="hero-title">Find your<br>next favorite.</h1>
-            <p>A considered guide to the games worth your time. Explore real releases across PC, console and beyond.</p>
+            <div class="eyebrow">A simpler way to find your next game</div>
+            <h1 id="hero-title">Good games.<br>Found here.</h1>
+            <p>Gamemeter is a clean home for exploring games, keeping your favorites, and finding what to play next.</p>
             <div class="hero-actions">
-              <a class="button" href="#discover">Explore games <span aria-hidden="true">↗</span></a>
-              <a class="button secondary" href="#platforms">Browse platforms</a>
+              <a class="button" href="#discover">Explore Gamemeter</a>
+              <a class="button secondary" href="#platforms">See platforms</a>
             </div>
           </div>
         </div>
       </section>
 
       <aside class="notice" role="note">
-        <span class="notice-icon" aria-hidden="true">✳</span>
-        <span><strong>Honest static preview.</strong> This build contains no fabricated game cards, ratings, or reviews. Live catalog data requires a separately hosted database or provider integration.</span>
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <span><strong>Preview mode.</strong> The design is live; game data and community features are not connected yet. We don’t show made-up games or ratings.</span>
       </aside>
 
       <section class="section" id="discover" aria-labelledby="discover-title">
         <div class="section-head">
           <div>
-            <div class="eyebrow">The library</div>
-            <h2 id="discover-title">Games to get lost in</h2>
-            <p id="section-description">Popular with players, sourced live from RAWG.</p>
-          </div>
-          <div class="tabs" role="tablist" aria-label="Choose a game collection">
-            <button class="tab" data-category="popular" role="tab" aria-selected="true">Popular</button>
-            <button class="tab" data-category="top" role="tab" aria-selected="false">Top rated</button>
-            <button class="tab" data-category="recent" role="tab" aria-selected="false">Recently released</button>
-            <button class="tab" data-category="upcoming" role="tab" aria-selected="false">Coming soon</button>
+            <div class="eyebrow">Discover</div>
+            <h2 id="discover-title">Your next game starts here</h2>
+            <p id="section-description">A clear, focused guide to games you’ll love.</p>
           </div>
         </div>
-        <div class="filters" aria-label="Filter games">
-          <label class="sr-only" for="platform-filter">Filter by platform</label>
-          <select class="filter-select" id="platform-filter">
-            <option value="">All platforms</option>
-            <option value="4">PC</option>
-            <option value="187">PlayStation 5</option>
-            <option value="186">Xbox Series X|S</option>
-            <option value="7">Nintendo Switch</option>
-            <option value="3">iOS</option>
-            <option value="21">Android</option>
-          </select>
-          <button class="button secondary small" id="clear-filters" type="button">Clear filters</button>
-          <span class="results-label" id="results-label" aria-live="polite"></span>
-        </div>
-        <div id="game-results" aria-live="polite" aria-busy="false"></div>
-        <div class="pager" id="pager" hidden>
-          <button class="button secondary small" id="previous-page" type="button">← Previous</button>
-          <span class="page-count" id="page-count"></span>
-          <button class="button secondary small" id="next-page" type="button">Next →</button>
+        <div class="status">
+          <strong>Game catalog coming soon</strong>
+          <p>We’re getting the catalog ready. Until then, this preview shows the look and feel without placeholder content.</p>
         </div>
       </section>
 
       <section class="section" id="platforms" aria-labelledby="platforms-title">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Play your way</div>
-            <h2 id="platforms-title">Pick your platform</h2>
-            <p>Jump into games available on your setup.</p>
+            <div class="eyebrow">Your setup</div>
+            <h2 id="platforms-title">One place for every platform</h2>
+            <p>Console, PC, handheld, and mobile—all in one library.</p>
           </div>
         </div>
         <div class="platform-strip">
-          <button class="platform-card" data-platform="4"><span class="platform-icon">PC</span><span><strong>PC</strong><span>Windows, Mac & Linux</span></span></button>
-          <button class="platform-card" data-platform="187"><span class="platform-icon">PS</span><span><strong>PlayStation 5</strong><span>PlayStation family</span></span></button>
-          <button class="platform-card" data-platform="186"><span class="platform-icon">X</span><span><strong>Xbox Series</strong><span>Xbox family</span></span></button>
-          <button class="platform-card" data-platform="7"><span class="platform-icon">N</span><span><strong>Nintendo Switch</strong><span>Handheld & home</span></span></button>
-          <button class="platform-card" data-platform="3"><span class="platform-icon">iOS</span><span><strong>iPhone & iPad</strong><span>Apple mobile</span></span></button>
-          <button class="platform-card" data-platform="21"><span class="platform-icon">D</span><span><strong>Android</strong><span>Google Play</span></span></button>
+          <div class="platform-card"><span class="platform-icon">PC</span><span><strong>PC</strong><span>Windows, Mac & Linux</span></span></div>
+          <div class="platform-card"><span class="platform-icon">PS</span><span><strong>PlayStation</strong><span>PS4 & PS5</span></span></div>
+          <div class="platform-card"><span class="platform-icon">X</span><span><strong>Xbox</strong><span>Xbox One & Series</span></span></div>
+          <div class="platform-card"><span class="platform-icon">N</span><span><strong>Nintendo</strong><span>Switch & handheld</span></span></div>
+          <div class="platform-card"><span class="platform-icon">iOS</span><span><strong>Apple</strong><span>iPhone & iPad</span></span></div>
+          <div class="platform-card"><span class="platform-icon">D</span><span><strong>Android</strong><span>Google Play</span></span></div>
         </div>
       </section>
 
       <div class="editorial">
-        <section class="editorial-card" id="saved">
-          <div class="eyebrow">Keep it close</div>
-          <h3>Your next-game shortlist</h3>
-          <p>Save games you want to come back to. Your picks stay in this browser on this device.</p>
-          <div class="saved-list" id="saved-list"><span class="game-meta">Your shortlist is empty for now.</span></div>
+        <section class="editorial-card" id="about">
+          <div class="eyebrow">Made to be useful</div>
+          <h3>Less noise. Better discoveries.</h3>
+          <p>Find games by platform, genre, or player reviews. Keep a personal list and pick up right where you left off.</p>
+          <a class="quiet-link" href="#platforms">Browse supported platforms →</a>
         </section>
         <section class="editorial-card" id="community">
           <div class="eyebrow">Made for players</div>
-          <h3>Honest opinions. Real players.</h3>
-          <p>Accounts, community reviews and player ratings are not live yet. They'll need verified sign-in and a persistent database before we can do them right.</p>
-          <span class="fact">No fake reviews. No made-up scores.</span>
+          <h3>Real voices, real ratings.</h3>
+          <p>Community reviews and ratings are planned for a future release. When they arrive, they’ll come from actual players—not demo content.</p>
         </section>
       </div>
     </div>
@@ -372,224 +378,26 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">G</span> gamemeter</a>
-      <span>A considered interface for discovering and tracking games.</span>
-      <div class="footer-links"><a href="#discover">Discover</a><a href="#platforms">Platforms</a><a href="#saved">My picks</a></div>
+      <span>A cleaner way to decide what to play.</span>
+      <div class="footer-links"><a href="#discover">Discover</a><a href="#platforms">Platforms</a><a href="#about">About</a></div>
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="modal-backdrop" role="presentation">
-    <section class="modal" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-      <button class="modal-close" id="modal-close" aria-label="Close game details">×</button>
-      <div id="modal-content"></div>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     (() => {
       "use strict";
-      const state = { category: "popular", page: 1, search: "", platform: "", request: 0, games: [] };
-      const root = document.getElementById("game-results");
-      const pager = document.getElementById("pager");
-      const searchInput = document.getElementById("search");
-      const modal = document.getElementById("modal-backdrop");
-      const savedKey = "gamemeter.saved-games.v1";
-      const descriptions = {
-        popular: "Popular with players, sourced live from RAWG.",
-        top: "Highest-rated games in the RAWG database.",
-        recent: "Recently released games in the RAWG database.",
-        upcoming: "Games with upcoming release dates in the RAWG database."
-      };
-      const platformNames = { 4: "PC", 187: "PlayStation 5", 186: "Xbox Series X|S", 7: "Nintendo Switch", 3: "iOS", 21: "Android" };
-      let toastTimer;
-
-      function escapeHtml(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        }[char]));
-      }
-      function safeHttpUrl(value) {
-        try {
-          const parsed = new URL(value);
-          return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
-        } catch { return ""; }
-      }
-      function readSaved() {
-        try {
-          const value = JSON.parse(localStorage.getItem(savedKey) || "[]");
-          return Array.isArray(value) ? value.filter(item => item && Number.isInteger(item.id) && typeof item.name === "string") : [];
-        } catch { return []; }
-      }
-      function showToast(message) {
-        const toast = document.getElementById("toast");
-        toast.textContent = message;
-        toast.classList.add("visible");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("visible"), 2500);
-      }
-      function statusMarkup(title, message, retry = false, error = false) {
-        return `<div class="status${error ? " error" : ""}"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(message)}</p>${retry ? '<button class="button secondary small" id="retry-load" type="button">Try again</button>' : ""}</div>`;
-      }
-      function renderGames(games) {
-        state.games = games;
-        if (!games.length) {
-          root.innerHTML = statusMarkup("No games found", "Try another search or clear the platform filter.");
-          pager.hidden = true;
-          return;
-        }
-        const savedIds = new Set(readSaved().map(game => game.id));
-        root.innerHTML = `<div class="game-grid">${games.map(game => {
-          const year = game.released ? new Date(`${game.released}T00:00:00`).getFullYear() : "Release date TBA";
-          const score = Number(game.rating);
-          const scoreMarkup = Number.isFinite(score) && score > 0 && score <= 5
-            ? `<span class="cover-score" title="RAWG audience rating, not an Arcade Atlas community score">✦ ${escapeHtml((score * 2).toFixed(1))}<span style="font-size:8px;color:#a6ab9c">RAWG</span></span>` : "";
-          const image = typeof game.background_image === "string" && /^https:\/\/.+/i.test(game.background_image)
-            ? `<img loading="lazy" src="${escapeHtml(game.background_image)}" alt="${escapeHtml(game.name)} cover art" referrerpolicy="no-referrer">`
-            : `<span class="cover-fallback" aria-hidden="true">AA</span>`;
-          return `<article class="game-card" data-game-id="${Number(game.id)}" tabindex="0" role="button" aria-label="View ${escapeHtml(game.name)} details">
-            <div class="cover">${image}${scoreMarkup}<button class="save-game${savedIds.has(game.id) ? " is-saved" : ""}" type="button" data-save-id="${Number(game.id)}" aria-label="${savedIds.has(game.id) ? "Remove from" : "Add to"} shortlist" title="${savedIds.has(game.id) ? "Remove from" : "Add to"} shortlist">${savedIds.has(game.id) ? "♥" : "＋"}</button></div>
-            <h3 class="game-title" title="${escapeHtml(game.name)}">${escapeHtml(game.name)}</h3>
-            <div class="game-meta">${escapeHtml(year)}${game.genres?.length ? ` · ${escapeHtml(game.genres.slice(0,2).map(item => item.name).join(", "))}` : ""}</div>
-          </article>`;
-        }).join("")}</div>`;
-        document.getElementById("results-label").textContent = `${games.length} games · RAWG database`;
-      }
-      async function loadGames() {
-        const requestId = ++state.request;
-        root.setAttribute("aria-busy", "true");
-        root.innerHTML = statusMarkup(
-          "This is the static site shell",
-          "Live game results require a separately hosted database or provider API; no fabricated game cards are shown."
-        );
-        pager.hidden = true;
-        document.getElementById("results-label").textContent = "Static preview";
-        root.setAttribute("aria-busy", "false");
-      }
-      function setCategory(category) {
-        state.category = category;
-        state.page = 1;
-        document.querySelectorAll(".tab").forEach(button => button.setAttribute("aria-selected", String(button.dataset.category === category)));
-        document.getElementById("section-description").textContent = descriptions[category];
-        loadGames();
-      }
-      function updateSaved() {
-        const saved = readSaved();
-        const list = document.getElementById("saved-list");
-        list.innerHTML = saved.length
-          ? saved.map(game => `<span class="saved-pill">${escapeHtml(game.name)}</span>`).join("")
-          : '<span class="game-meta">Your shortlist is empty for now.</span>';
-        document.querySelectorAll(".save-game").forEach(button => {
-          const isSaved = saved.some(game => game.id === Number(button.dataset.saveId));
-          button.classList.toggle("is-saved", isSaved);
-          button.textContent = isSaved ? "♥" : "＋";
-          button.setAttribute("aria-label", `${isSaved ? "Remove from" : "Add to"} shortlist`);
-          button.title = `${isSaved ? "Remove from" : "Add to"} shortlist`;
-        });
-      }
-      function toggleSaved(game) {
-        const saved = readSaved();
-        const exists = saved.some(item => item.id === game.id);
-        const next = exists ? saved.filter(item => item.id !== game.id) : [...saved, { id: game.id, name: game.name }].slice(-50);
-        try {
-          localStorage.setItem(savedKey, JSON.stringify(next));
-          updateSaved();
-          showToast(exists ? "Removed from your shortlist" : "Saved to your shortlist on this device");
-        } catch { showToast("Your browser couldn't save this pick"); }
-      }
-      function formatDate(date) {
-        if (!date) return "Release date not listed";
-        const parsed = new Date(`${date}T00:00:00`);
-        return Number.isNaN(parsed.getTime()) ? "Release date not listed" :
-          new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" }).format(parsed);
-      }
-      function openGame(gameId) {
-        const game = state.games.find(item => item.id === gameId);
-        if (!game) return;
-        const content = document.getElementById("modal-content");
-        modal.classList.add("open");
-        document.body.style.overflow = "hidden";
-        document.getElementById("modal-close").focus();
-        content.innerHTML = statusMarkup(
-          "Live catalog not connected",
-          "Add a separately hosted game database to enable game profiles in this static build."
-        );
-      }
-
-      document.getElementById("search-form").addEventListener("submit", event => {
-        event.preventDefault();
-        state.search = searchInput.value.trim();
-        state.page = 1;
-        document.getElementById("discover-title").textContent = state.search ? `Results for “${state.search}”` : "Games to get lost in";
-        document.getElementById("discover").scrollIntoView({ behavior: "smooth" });
-        loadGames();
-      });
-      document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => setCategory(button.dataset.category)));
-      document.getElementById("platform-filter").addEventListener("change", event => {
-        state.platform = event.target.value;
-        state.page = 1;
-        loadGames();
-      });
-      document.querySelectorAll(".platform-card").forEach(button => button.addEventListener("click", () => {
-        state.platform = button.dataset.platform;
-        document.getElementById("platform-filter").value = state.platform;
-        state.page = 1;
-        document.getElementById("discover").scrollIntoView({ behavior: "smooth" });
-        loadGames();
-      }));
-      document.getElementById("clear-filters").addEventListener("click", () => {
-        state.platform = "";
-        state.search = "";
-        state.page = 1;
-        searchInput.value = "";
-        document.getElementById("platform-filter").value = "";
-        document.getElementById("discover-title").textContent = "Games to get lost in";
-        loadGames();
-      });
-      document.getElementById("previous-page").addEventListener("click", () => { if (state.page > 1) { state.page--; loadGames(); } });
-      document.getElementById("next-page").addEventListener("click", () => { state.page++; loadGames(); });
-      root.addEventListener("click", event => {
-        const saveButton = event.target.closest("[data-save-id]");
-        if (saveButton) {
-          event.stopPropagation();
-          const game = state.games.find(item => item.id === Number(saveButton.dataset.saveId));
-          if (game) toggleSaved(game);
-          return;
-        }
-        const card = event.target.closest("[data-game-id]");
-        if (card) openGame(Number(card.dataset.gameId));
-        if (event.target.id === "retry-load") loadGames();
-      });
-      root.addEventListener("keydown", event => {
-        if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-game-id]")) {
-          event.preventDefault();
-          openGame(Number(event.target.dataset.gameId));
-        }
-      });
-      document.getElementById("modal-close").addEventListener("click", closeModal);
-      modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
-      function closeModal() {
-        modal.classList.remove("open");
-        document.body.style.overflow = "";
-      }
-      document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
-        if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
-          event.preventDefault();
-          searchInput.focus();
-        }
-      });
       const menuButton = document.getElementById("menu-button");
+      const nav = document.getElementById("navlinks");
       menuButton.addEventListener("click", () => {
-        const nav = document.getElementById("navlinks");
         const open = nav.classList.toggle("open");
         menuButton.setAttribute("aria-expanded", String(open));
         menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       });
-      document.querySelectorAll(".navlinks a").forEach(link => link.addEventListener("click", () => {
-        document.getElementById("navlinks").classList.remove("open");
+      nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        nav.classList.remove("open");
         menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
       }));
-      updateSaved();
-      loadGames();
     })();
   </script>
 </body>
