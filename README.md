@@ -8,7 +8,7 @@ This repository is configured as a Pages project. Its deployment must use the Pa
 
 1. In Cloudflare, open **Workers & Pages → Pages → Connect to Git** and select `drascoer711/website` on `main`.
 2. Set build command to `npm run build` and output directory to `dist`.
-3. If your deployment configuration has a separate deploy-command field, replace `npx wrangler deploy` with `npx wrangler pages deploy dist --project-name=<your-pages-project-name>`. Use the exact Pages project name from Cloudflare. In the standard Pages Git integration, leave the deploy command unset; Pages handles deployment itself.
+3. If your deployment configuration has a separate deploy-command field, replace `npx wrangler deploy` with `npx wrangler pages deploy dist --project-name=gamemeter`. In the standard Pages Git integration, leave the deploy command unset; Pages handles deployment itself.
 4. In the Pages project, open **Settings → Variables and Secrets** and add `RAWG_API_KEY` as an encrypted secret for Production (and Preview if desired).
 5. Redeploy. Pages publishes the site and `/api/games` Functions together.
 
