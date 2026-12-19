@@ -21,12 +21,13 @@ function createResponse() {
   };
 }
 
-test("config returns only the public Supabase URL and anon key", () => {
+test("config returns only the public Supabase URL and publishable key", () => {
   const previousUrl = process.env.SUPABASE_URL;
+  const previousPublishable = process.env.SUPABASE_PUBLISHABLE_KEY;
   const previousAnon = process.env.SUPABASE_ANON_KEY;
   const previousService = process.env.SUPABASE_SERVICE_ROLE_KEY;
   process.env.SUPABASE_URL = "https://example.supabase.co";
-  process.env.SUPABASE_ANON_KEY = "public-anon-key";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-publishable-key";
   process.env.SUPABASE_SERVICE_ROLE_KEY = "must-not-be-exposed";
 
   try {
@@ -35,7 +36,7 @@ test("config returns only the public Supabase URL and anon key", () => {
     assert.equal(response.statusCode, 200);
     assert.deepEqual(response.json(), {
       supabaseUrl: "https://example.supabase.co",
-      supabaseAnonKey: "public-anon-key",
+      supabasePublicKey: "public-publishable-key",
       supabaseConfigured: true,
     });
     assert.doesNotMatch(response.body, /must-not-be-exposed/);
@@ -43,6 +44,8 @@ test("config returns only the public Supabase URL and anon key", () => {
   } finally {
     if (previousUrl === undefined) delete process.env.SUPABASE_URL;
     else process.env.SUPABASE_URL = previousUrl;
+    if (previousPublishable === undefined) delete process.env.SUPABASE_PUBLISHABLE_KEY;
+    else process.env.SUPABASE_PUBLISHABLE_KEY = previousPublishable;
     if (previousAnon === undefined) delete process.env.SUPABASE_ANON_KEY;
     else process.env.SUPABASE_ANON_KEY = previousAnon;
     if (previousService === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;

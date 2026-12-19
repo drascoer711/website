@@ -7,12 +7,12 @@ export default function handler(request, response) {
   }
 
   const supabaseUrl = process.env.SUPABASE_URL || "";
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || "";
+  const supabasePublicKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || "";
   const validSupabaseUrl = /^https:\/\/[a-zA-Z0-9.-]+$/.test(supabaseUrl);
 
   return sendJson(response, 200, {
     supabaseUrl: validSupabaseUrl ? supabaseUrl : null,
-    supabaseAnonKey: validSupabaseUrl && supabaseAnonKey ? supabaseAnonKey : null,
-    supabaseConfigured: Boolean(validSupabaseUrl && supabaseAnonKey),
+    supabasePublicKey: validSupabaseUrl && supabasePublicKey ? supabasePublicKey : null,
+    supabaseConfigured: Boolean(validSupabaseUrl && supabasePublicKey),
   });
 }
