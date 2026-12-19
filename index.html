@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10110f">
   <meta name="description" content="Find your next favorite game. Browse real game releases, platforms and ratings from the RAWG database.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c6f36b'/%3E%3Ctext x='16' y='23' font-size='22' font-weight='800' text-anchor='middle' fill='%2314180d'%3EA%3C/text%3E%3C/svg%3E">
-  <title>Arcade Atlas — Find your next favorite</title>
+  <title>Gamemeter — Find your next favorite</title>
   <style>
     :root {
       color-scheme: dark;
@@ -258,7 +258,7 @@
 <body>
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#" aria-label="Arcade Atlas home"><span class="brand-mark" aria-hidden="true">A</span> arcade atlas</a>
+      <a class="brand" href="#" aria-label="Gamemeter home"><span class="brand-mark" aria-hidden="true">G</span> gamemeter</a>
       <nav class="navlinks" id="navlinks" aria-label="Main navigation">
         <a href="#discover">Discover</a>
         <a href="#platforms">Platforms</a>
@@ -295,7 +295,7 @@
 
       <aside class="notice" role="note">
         <span class="notice-icon" aria-hidden="true">✳</span>
-        <span><strong>Built on real game data.</strong> Game details and artwork come from RAWG. Community ratings and reviews will only appear once verified accounts and a database are connected—no invented scores or reviews.</span>
+        <span><strong>Honest static preview.</strong> This build contains no fabricated game cards, ratings, or reviews. Live catalog data requires a separately hosted database or provider integration.</span>
       </aside>
 
       <section class="section" id="discover" aria-labelledby="discover-title">
@@ -371,8 +371,8 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">A</span> arcade atlas</a>
-      <span>Game information and artwork powered by <a class="quiet-link" href="https://rawg.io" target="_blank" rel="noopener noreferrer">RAWG</a>. Data availability depends on provider coverage.</span>
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">G</span> gamemeter</a>
+      <span>A considered interface for discovering and tracking games.</span>
       <div class="footer-links"><a href="#discover">Discover</a><a href="#platforms">Platforms</a><a href="#saved">My picks</a></div>
     </div>
   </footer>
@@ -392,7 +392,7 @@
       const pager = document.getElementById("pager");
       const searchInput = document.getElementById("search");
       const modal = document.getElementById("modal-backdrop");
-      const savedKey = "arcade-atlas.saved-games.v1";
+      const savedKey = "gamemeter.saved-games.v1";
       const descriptions = {
         popular: "Popular with players, sourced live from RAWG.",
         top: "Highest-rated games in the RAWG database.",
@@ -456,39 +456,13 @@
       async function loadGames() {
         const requestId = ++state.request;
         root.setAttribute("aria-busy", "true");
-        root.innerHTML = statusMarkup("Finding your next favorite…", "Loading current game information.");
+        root.innerHTML = statusMarkup(
+          "This is the static site shell",
+          "Live game results require a separately hosted database or provider API; no fabricated game cards are shown."
+        );
         pager.hidden = true;
-        const query = new URLSearchParams({ category: state.category, page: String(state.page) });
-        if (state.search) query.set("search", state.search);
-        if (state.platform) query.set("platform", state.platform);
-        try {
-          const response = await fetch(`/api/games?${query}`, { headers: { Accept: "application/json" } });
-          const data = await response.json();
-          if (requestId !== state.request) return;
-          if (!response.ok) {
-            const notConfigured = data.code === "provider_not_configured";
-            root.innerHTML = statusMarkup(
-              notConfigured ? "Game discovery needs a provider key" : "We couldn't load games",
-              notConfigured ? "Add RAWG_API_KEY to the server environment and redeploy. The key stays server-side." : (data.error || "The game database didn't respond. Please try again."),
-              true, !notConfigured
-            );
-            document.getElementById("results-label").textContent = "";
-            return;
-          }
-          renderGames(Array.isArray(data.results) ? data.results : []);
-          const totalPages = Math.ceil(Math.min(Number(data.count) || 0, 12000) / 24);
-          pager.hidden = totalPages <= 1;
-          document.getElementById("page-count").textContent = `Page ${state.page} of ${Math.max(1, totalPages)}`;
-          document.getElementById("previous-page").disabled = state.page <= 1;
-          document.getElementById("next-page").disabled = state.page >= totalPages;
-        } catch {
-          if (requestId === state.request) {
-            root.innerHTML = statusMarkup("We couldn't connect", "Check your connection and try again.", true, true);
-            document.getElementById("results-label").textContent = "";
-          }
-        } finally {
-          if (requestId === state.request) root.setAttribute("aria-busy", "false");
-        }
+        document.getElementById("results-label").textContent = "Static preview";
+        root.setAttribute("aria-busy", "false");
       }
       function setCategory(category) {
         state.category = category;
@@ -527,49 +501,17 @@
         return Number.isNaN(parsed.getTime()) ? "Release date not listed" :
           new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" }).format(parsed);
       }
-      async function openGame(gameId) {
+      function openGame(gameId) {
         const game = state.games.find(item => item.id === gameId);
         if (!game) return;
         const content = document.getElementById("modal-content");
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
         document.getElementById("modal-close").focus();
-        content.innerHTML = statusMarkup("Loading game details…", "Fetching verified metadata from RAWG.");
-        try {
-          const response = await fetch(`/api/games/${encodeURIComponent(gameId)}`, { headers: { Accept: "application/json" } });
-          const detail = await response.json();
-          if (!response.ok) throw new Error(detail.error || "Could not load game details.");
-          const image = typeof detail.background_image === "string" && /^https:\/\/.+/i.test(detail.background_image)
-            ? `<img src="${escapeHtml(detail.background_image)}" alt="" referrerpolicy="no-referrer">` : "";
-          const platforms = (detail.platforms || []).map(item => item.platform?.name).filter(Boolean).slice(0, 8);
-          const genres = (detail.genres || []).map(item => item.name).filter(Boolean);
-          const developers = (detail.developers || []).map(item => item.name).filter(Boolean);
-          const publishers = (detail.publishers || []).map(item => item.name).filter(Boolean);
-          const score = Number(detail.rating);
-          const facts = [
-            formatDate(detail.released),
-            ...(Number.isFinite(score) && score > 0 && score <= 5 ? [`RAWG audience ${(score * 2).toFixed(1)} / 10`] : []),
-            ...(genres.slice(0, 3)),
-            ...platforms.slice(0, 3)
-          ];
-          const saved = readSaved().some(item => item.id === detail.id);
-          const officialWebsite = safeHttpUrl(detail.website);
-          content.innerHTML = `<div class="detail-hero">${image}<div class="detail-heading"><div class="eyebrow">Game profile · RAWG</div><h2 id="detail-title">${escapeHtml(detail.name)}</h2></div></div>
-            <div class="detail-content">
-              <div class="detail-facts">${facts.map(fact => `<span class="fact">${escapeHtml(fact)}</span>`).join("")}</div>
-              ${detail.description_raw ? `<h3>About this game</h3><p>${escapeHtml(detail.description_raw.slice(0,3500))}</p>` : ""}
-              ${developers.length ? `<h3>Developer</h3><p>${escapeHtml(developers.join(", "))}</p>` : ""}
-              ${publishers.length ? `<h3>Publisher</h3><p>${escapeHtml(publishers.join(", "))}</p>` : ""}
-              <div class="detail-actions"><button class="button small" id="detail-save" type="button">${saved ? "♥ Saved" : "＋ Save to shortlist"}</button>${officialWebsite ? `<a class="button secondary small" href="${escapeHtml(officialWebsite)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>` : ""}</div>
-              <p class="source-note">Metadata and image provided by RAWG. The RAWG audience score is not a community score from Arcade Atlas.</p>
-            </div>`;
-          document.getElementById("detail-save").addEventListener("click", () => {
-            toggleSaved({ id: Number(detail.id), name: detail.name });
-            document.getElementById("detail-save").textContent = readSaved().some(item => item.id === detail.id) ? "♥ Saved" : "＋ Save to shortlist";
-          });
-        } catch (error) {
-          content.innerHTML = statusMarkup("Details unavailable", error.message, true, true);
-        }
+        content.innerHTML = statusMarkup(
+          "Live catalog not connected",
+          "Add a separately hosted game database to enable game profiles in this static build."
+        );
       }
 
       document.getElementById("search-form").addEventListener("submit", event => {
