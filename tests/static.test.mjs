@@ -9,6 +9,7 @@ test("static source and build output include the Gamemeter app", async () => {
   assert.match(html, /Game catalog coming soon/);
   assert.match(html, /Find games by platform/);
   assert.doesNotMatch(html, /gradient\(/);
+  assert.match(html, /--bg: #000000/);
   assert.doesNotMatch(html, /RAWG_API_KEY/);
   assert.doesNotMatch(html, /api\/games/);
   assert.equal(vercel.buildCommand, "npm run build");
