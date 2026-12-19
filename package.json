@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test:cloudflare": "node --test tests/cloudflare.test.mjs tests/worker.test.mjs"
+    "test:cloudflare": "node --test tests/cloudflare.test.mjs"
   }
 }

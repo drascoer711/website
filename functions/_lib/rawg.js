@@ -77,7 +77,7 @@ export async function fetchRawg(path, params, env, context) {
     return jsonResponse({
       error: "Game search is not configured yet.",
       code: "provider_not_configured",
-      setup: "Set RAWG_API_KEY in the Cloudflare Worker environment variables.",
+      setup: "Set RAWG_API_KEY in the Cloudflare Pages environment variables.",
     }, 503);
   }
 
